@@ -23,6 +23,7 @@ jobs:
           sed -i 's/Environment.getExternalStorageDirectory()/getExternalFilesDir(null)/g' app/src/main/java/com/lostmedia/utaurecorder/MainActivity.java
           sed -i 's/Environment.getExternalStorageDirectory()/getExternalFilesDir(null)/g' app/src/main/java/com/lostmedia/utaurecorder/CharacterActivity.java
           sed -i 's/Build.VERSION.SDK_INT >= Build.VERSION_CODES.R/false/g' app/src/main/java/com/lostmedia/utaurecorder/MainActivity.java
+          sed -i 's/recorder.start(out);/try { recorder.start(out); } catch (Exception e) { Toast.makeText(this, "ERR: " + e.getMessage(), Toast.LENGTH_LONG).show(); return; }/g' app/src/main/java/com/lostmedia/utaurecorder/MainActivity.java
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
